@@ -8,6 +8,10 @@ E-commerce businesses need to understand more than just sales figures. Revenue t
 
 This project analyses real-world e-commerce transaction data to identify performance patterns, measure key business KPIs, and develop data-driven recommendations.
 
+## Dashboard Preview
+
+![Business Performance Dashboard](reports/dashboard_screenshot.png)
+
 ## 2. Business Objectives
 
 - Analyse revenue trends and order performance.
