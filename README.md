@@ -1,45 +1,53 @@
 # Business Performance & Revenue Intelligence
 
-An end-to-end business analytics project focused on **supply chain, e-commerce revenue, and operational performance**, using the Olist Brazilian E-Commerce Public Dataset.
+An end-to-end business analytics project analysing e-commerce revenue, product category performance, delivery efficiency, and customer behaviour using the **Olist Brazilian E-Commerce Public Dataset (2016–2018)**.
+
+The project combines Python, SQL, SQLite, and Power BI to transform raw transaction data into business insights and actionable recommendations.
 
 ## 1. Project Overview
 
-E-commerce businesses need to understand more than just sales figures. Revenue trends, product category performance, delivery efficiency, customer retention, and customer satisfaction all influence business performance.
+E-commerce businesses need more than sales figures to understand their performance. Revenue growth, product category contribution, delivery efficiency, customer retention, and customer satisfaction all influence business outcomes.
 
-This project analyses real-world e-commerce transaction data to identify performance patterns, measure key business KPIs, and develop data-driven recommendations.
+This project analyses approximately 100,000 historical orders to:
 
-## Dashboard Preview
+- Evaluate revenue and order performance.
+- Identify high-performing product categories.
+- Measure delivery efficiency.
+- Understand customer purchasing behaviour.
+- Evaluate customer satisfaction.
+- Develop data-driven business recommendations.
+
+## 2. Dashboard Preview
 
 ![Business Performance Dashboard](reports/dashboard_screenshot.png)
 
-## 2. Business Objectives
-
-- Analyse revenue trends and order performance.
-- Identify the highest-performing product categories.
-- Measure average order value (AOV).
-- Evaluate delivery performance and late deliveries.
-- Understand customer purchasing and repeat-order behaviour.
-- Analyse customer satisfaction through review scores.
-- Generate actionable business recommendations.
+**Dashboard highlights:**
+- Delivered orders and merchandise revenue.
+- Average order value.
+- Monthly revenue trends.
+- Top 10 product categories by revenue.
 
 ## 3. Technology Stack
 
-| Technology | Purpose |
+| Technology | Application |
 |---|---|
-| Python | Data analysis and processing |
+| Python | Data processing and analysis |
 | Pandas & NumPy | Data manipulation |
-| Matplotlib & Seaborn | Data visualization |
-| SQL | Business queries and KPI analysis |
-| SQLite | Structured data storage |
-| Power BI | Planned interactive dashboard |
+| Matplotlib & Seaborn | Exploratory visualisation |
+| SQL | Business queries and KPI calculations |
+| SQLite | Analytical database |
+| Power BI | Interactive business dashboard |
+| Git & GitHub | Version control and project management |
 
 ## 4. Dataset
 
 **Source:** [Olist Brazilian E-Commerce Public Dataset – Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-The dataset contains approximately 100,000 orders and multiple related datasets covering customers, orders, payments, products, sellers, reviews, and delivery information.
+The dataset contains approximately 100,000 orders and related information covering customers, orders, payments, products, sellers, reviews, and delivery.
 
-The analysis uses the available data from 2016–2018.
+**Analysis period:** 2016–2018.
+
+The analysis uses multiple related datasets to evaluate business performance across revenue, operations, and customer metrics.
 
 ## 5. Key Business Metrics
 
@@ -47,52 +55,102 @@ The analysis uses the available data from 2016–2018.
 |---|---:|
 | Total orders | 99,441 |
 | Delivered orders | 96,478 |
-| Delivered merchandise revenue | R$13.22 million |
-| Average order value (delivered) | R$137.04 |
+| Delivered merchandise revenue | R$13.22M |
+| Average order value | R$137.04 |
 | Average delivery time | 12.56 days |
 | On-time delivery rate | 91.89% |
 | Repeat customer rate | 3.00% |
 | Average review score | 4.09 / 5 |
 
-*Revenue figures represent merchandise value, not net profit. Delivery and customer metrics use their respective valid subsets of the dataset.*
+*Revenue represents delivered merchandise value, excluding freight. AOV is calculated using delivered merchandise revenue divided by delivered orders. Operational and customer metrics use their respective valid subsets.*
 
-## 6. Key Findings
+## 6. Key Business Findings
 
-- Health & Beauty generated the highest delivered merchandise revenue among product categories.
-- Watches & Gifts and Bed, Bath & Table were also major revenue contributors.
-- The on-time delivery rate was 91.89%, indicating an opportunity to investigate delayed deliveries.
-- The repeat customer rate was 3%, suggesting an opportunity to improve customer retention.
-- The average review score was 4.09 out of 5, providing a useful overall satisfaction indicator.
+### Revenue and product categories
+- Health & Beauty was the highest-revenue product category.
+- Watches & Gifts and Bed, Bath & Table were other major revenue contributors.
+- Revenue trends show substantial monthly variation across the analysis period.
+
+### Delivery performance
+- The on-time delivery rate was 91.89%.
+- An average delivery time of 12.56 days provides a baseline for evaluating operational efficiency.
+- Late deliveries represent an opportunity for further investigation.
+
+### Customer behaviour
+- The repeat customer rate was 3.00%.
+- This indicates that repeat purchasing is an important area for further investigation.
+- The average review score was 4.09 out of 5.
 
 ## 7. Business Recommendations
 
-1. **Delivery optimization:** Investigate delayed deliveries and identify operational bottlenecks.
-2. **Customer retention:** Develop customer engagement and repeat-purchase strategies.
-3. **Category management:** Monitor high-revenue categories and evaluate their order trends.
-4. **Customer experience:** Analyse low review scores to identify service and delivery issues.
-5. **Performance monitoring:** Track revenue, delivery, and customer KPIs through an interactive dashboard.
+| Business area | Recommendation |
+|---|---|
+| Delivery operations | Investigate delayed orders and identify operational bottlenecks. |
+| Customer retention | Develop customer engagement and repeat-purchase strategies. |
+| Category management | Monitor high-revenue categories and evaluate their performance over time. |
+| Customer experience | Investigate low review scores and recurring service issues. |
+| Performance monitoring | Track revenue, delivery, and customer KPIs through Power BI. |
 
-## 8. Project Structure
+These recommendations are analytical opportunities, not proven causal outcomes.
+
+## 8. Project Architecture
+
+The project follows a data processing and analysis workflow:
+
+```text
+Raw Olist Dataset
+       |
+       v
+Data Cleaning & Validation
+       |
+       v
+Python / Pandas Processing
+       |
+       v
+SQLite Analytical Database
+       |
+       v
+SQL Queries & KPI Analysis
+       |
+       v
+Processed Analytical Data
+       |
+       v
+Power BI Dashboard & Reports
+       |
+       v
+Business Insights & Recommendations
+```
+
+## 9. Project Structure
 
 ```text
 business-performance-intelligence/
 │
 ├── data/
-│   ├── raw/                 # Original datasets (not committed)
-│   └── processed/           # Processed analytical datasets
+│   ├── raw/                     # Original datasets (not committed)
+│   └── processed/               # Processed CSVs and database
 │
 ├── python/
 │   ├── data_cleaning.py
+│   ├── data_quality.py
 │   ├── exploratory_analysis.py
 │   ├── kpi_analysis.py
+│   ├── review_validation.py
 │   └── visualization.py
 │
 ├── sql/
 │   ├── schema.sql
 │   └── analysis.sql
 │
-├── powerbi/                 # Dashboard development
-├── reports/                 # Generated visualizations
+├── powerbi/
+│   └── Business_Performance_Dashboard.pbix
+│
+├── reports/
+│   ├── dashboard_screenshot.png
+│   ├── monthly_revenue.png
+│   └── top_categories.png
+│
 ├── docs/
 │   └── business_insights.md
 │
@@ -102,39 +160,42 @@ business-performance-intelligence/
 └── .gitignore
 ```
 
-## 9. How to Run
+## 10. How to Run the Project
 
-### Clone the repository
+### Step 1: Clone the repository
 
 ```bash
 git clone https://github.com/Suju2002/Business-performance-intelligence.git
 cd Business-performance-intelligence
 ```
 
-### Create and activate a virtual environment
-
-Windows:
+### Step 2: Create a virtual environment
 
 ```bash
 python -m venv .venv
+```
+
+Activate on Windows:
+
+```powershell
 .venv\Scripts\activate
 ```
 
-### Install dependencies
+### Step 3: Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Add the dataset
+### Step 4: Download the dataset
 
-Download the Olist dataset from Kaggle and extract its CSV files into:
+Download the Olist dataset from Kaggle and extract the CSV files into:
 
 ```text
 data/raw/
 ```
 
-### Run the analysis
+### Step 5: Run the analysis
 
 ```bash
 python main.py
@@ -142,29 +203,35 @@ python python/kpi_analysis.py
 python python/visualization.py
 ```
 
-## 10. Project Limitations
+The Power BI dashboard is available in the `powerbi/` directory.
 
-- The dataset does not contain product cost information, so net profit cannot be calculated.
+*Note: The original dataset is not included in this repository. Some scripts may require the dataset and processed files to be generated first.*
+
+## 11. Project Limitations
+
+- Product cost information is unavailable; therefore, net profit and gross margin cannot be calculated.
 - Marketing expenditure is unavailable, so marketing ROI cannot be measured.
-- The dataset covers a historical period (2016–2018).
+- The dataset represents historical activity from 2016–2018.
 - Some product categories have missing category mappings.
 - The analysis is descriptive and does not establish causation.
+- Customer retention analysis is limited to the purchasing history available in the dataset.
 
-## 11. Future Improvements
+## 12. Future Improvements
 
-- Develop an interactive Power BI dashboard.
-- Add deeper regional and seller performance analysis.
-- Build delivery delay risk indicators.
-- Develop customer segmentation.
-- Introduce automated KPI reporting.
+- Develop predictive delivery-delay indicators.
+- Introduce customer segmentation and retention analysis.
+- Expand regional and seller performance analysis.
+- Automate recurring KPI reporting.
+- Explore forecasting models for revenue trends.
 
-## 12. Dataset Attribution
+## 13. Dataset Attribution
 
-This project uses the Olist Brazilian E-Commerce Public Dataset, made available through Kaggle.
+This project uses the [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), made available through Kaggle.
 
-Dataset licence: **CC BY-NC-SA 4.0**. Please review the licence before redistributing or commercially using the dataset or derivative materials.
+Dataset licence: **CC BY-NC-SA 4.0**. Review the licence before redistributing or commercially using the dataset or derivative materials.
 
 ---
 
 **Author:** Sujan P  
-**GitHub:** [@Suju2002](https://github.com/Suju2002)
+**GitHub:** [@Suju2002](https://github.com/Suju2002)  
+**Repository:** [Business Performance & Revenue Intelligence](https://github.com/Suju2002/Business-performance-intelligence)
