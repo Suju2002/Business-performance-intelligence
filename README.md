@@ -2,7 +2,7 @@
 
 An end-to-end business analytics project analysing e-commerce revenue, product category performance, delivery efficiency, and customer behaviour using the **Olist Brazilian E-Commerce Public Dataset (2016–2018)**.
 
-The project uses Python, SQL, SQLite, and data visualisations to transform raw transaction data into business insights and actionable recommendations. Power BI dashboard development is planned.
+The project uses Python, SQL, SQLite, and Power BI to transform raw transaction data into business insights and actionable recommendations.
 
 ## 1. Project Overview
 
@@ -22,10 +22,13 @@ This project analyses approximately 100,000 historical orders to:
 ![Business Performance Dashboard](reports/dashboard_screenshot.png)
 
 **Dashboard highlights:**
+
 - Delivered orders and merchandise revenue.
 - Average order value.
 - Monthly revenue trends.
 - Top 10 product categories by revenue.
+
+**Power BI project file:** `powerbi/Business_Performance_Dashboard.pbix`
 
 ## 3. Technology Stack
 
@@ -36,7 +39,7 @@ This project analyses approximately 100,000 historical orders to:
 | Matplotlib & Seaborn | Exploratory visualisation |
 | SQL | Business queries and KPI calculations |
 | SQLite | Analytical database |
-| Power BI | Dashboard development planned; preview image included |
+| Power BI | Interactive business performance dashboard |
 | Git & GitHub | Version control and project management |
 
 ## 4. Dataset
@@ -92,7 +95,7 @@ The analysis uses multiple related datasets to evaluate business performance acr
 | Customer retention | Develop customer engagement and repeat-purchase strategies. |
 | Category management | Monitor high-revenue categories and evaluate their performance over time. |
 | Customer experience | Investigate low review scores and recurring service issues. |
-| Performance monitoring | Track revenue, delivery, and customer KPIs through future dashboard development. |
+| Performance monitoring | Track revenue, delivery, and customer KPIs through dashboard reporting. |
 
 These recommendations are analytical opportunities, not proven causal outcomes.
 
@@ -122,7 +125,7 @@ SQL Queries & KPI Analysis
 Processed Analytical Data
        |
        v
-Visualisations & Dashboard Development
+Power BI Dashboard & Visualisations
        |
        v
 Business Insights & Recommendations
@@ -137,6 +140,12 @@ business-performance-intelligence/
 │   ├── raw/                     # Original datasets (not committed)
 │   └── processed/               # Cleaned datasets and database (not committed)
 │
+├── docs/
+│   └── business_insights.md
+│
+├── powerbi/
+│   └── Business_Performance_Dashboard.pbix
+│
 ├── python/
 │   ├── data_cleaning.py
 │   ├── data_quality.py
@@ -145,18 +154,15 @@ business-performance-intelligence/
 │   ├── review_validation.py
 │   └── visualization.py
 │
-├── sql/
-│   ├── schema.sql
-│   └── analysis.sql
-│
 ├── reports/
 │   ├── dashboard_screenshot.png
 │   ├── data_cleaning_summary.csv
 │   ├── monthly_revenue.png
 │   └── top_categories.png
 │
-├── docs/
-│   └── business_insights.md
+├── sql/
+│   ├── schema.sql
+│   └── analysis.sql
 │
 ├── main.py
 ├── requirements.txt
@@ -255,4 +261,63 @@ data/processed/business_intelligence.db
 python python/kpi_analysis.py
 ```
 
-This calculates revenue, payment, delivery, customer behaviour and customer
+This calculates revenue, payment, delivery, customer behaviour and customer satisfaction metrics. It also generates monthly revenue and product category performance datasets.
+
+### Step 10: Run review validation
+
+```bash
+python python/review_validation.py
+```
+
+This examines repeated review identifiers, exact duplicate records and orders associated with multiple reviews.
+
+### Step 11: Generate visualisations
+
+```bash
+python python/visualization.py
+```
+
+Generated visualisations are saved in the `reports/` directory.
+
+### Step 12: Open the Power BI dashboard
+
+Open the Power BI project file:
+
+```text
+powerbi/Business_Performance_Dashboard.pbix
+```
+
+The dashboard presents delivered order performance, delivered revenue, average order value, monthly revenue trends and top product categories.
+
+## 11. Project Limitations
+
+- Product cost information is unavailable; therefore, net profit and gross margin cannot be calculated.
+- Marketing expenditure is unavailable, so marketing ROI cannot be measured.
+- The dataset represents historical activity from 2016–2018.
+- Some product categories have missing category mappings.
+- The analysis is descriptive and does not establish causation.
+- Customer retention analysis is limited to the purchasing history available in the dataset.
+- The Power BI dashboard uses pre-aggregated analytical datasets for its current visuals.
+
+## 12. Future Improvements
+
+- Develop predictive delivery-delay indicators.
+- Introduce customer segmentation and retention analysis.
+- Expand regional and seller performance analysis.
+- Automate recurring KPI reporting.
+- Explore forecasting models for revenue trends.
+- Improve dashboard interactivity and data refresh automation.
+
+## 13. Dataset Attribution
+
+This project uses the [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), made available through Kaggle.
+
+Dataset licence: **CC BY-NC-SA 4.0**. Review the licence before redistributing or commercially using the dataset or derivative materials.
+
+---
+
+**Author:** Sujan P
+
+**GitHub:** [@Suju2002](https://github.com/Suju2002)
+
+**Repository:** [Business Performance & Revenue Intelligence](https://github.com/Suju2002/Business-performance-intelligence)
