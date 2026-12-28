@@ -52,6 +52,8 @@ The dataset contains approximately 100,000 orders and related information coveri
 
 The analysis uses multiple related datasets to evaluate business performance across revenue, operations, and customer metrics.
 
+The original raw datasets are not included in this repository. Users must download them separately from Kaggle.
+
 ## 5. Key Business Metrics
 
 | KPI | Result |
@@ -103,7 +105,7 @@ These recommendations are analytical opportunities, not proven causal outcomes.
 
 The project follows a data processing and analysis workflow:
 
-```text
+```text id="x4v6pu"
 Raw Olist Dataset
        |
        v
@@ -133,12 +135,16 @@ Business Insights & Recommendations
 
 ## 9. Project Structure
 
-```text
+```text id="q8n4wy"
 business-performance-intelligence/
 │
 ├── data/
-│   ├── raw/                     # Original datasets (not committed)
-│   └── processed/               # Cleaned datasets and database (not committed)
+│   ├── raw/                         # Original datasets (not committed)
+│   └── processed/
+│       ├── cleaned/                 # Cleaned datasets (not committed)
+│       ├── business_intelligence.db # SQLite database (not committed)
+│       ├── category_revenue.csv     # Analytical output
+│       └── monthly_revenue.csv      # Analytical output
 │
 ├── docs/
 │   └── business_insights.md
@@ -174,26 +180,26 @@ business-performance-intelligence/
 
 ### Step 1: Clone the repository
 
-```bash
+```bash id="5z2dpl"
 git clone https://github.com/Suju2002/Business-performance-intelligence.git
 cd Business-performance-intelligence
 ```
 
 ### Step 2: Create a virtual environment
 
-```bash
+```bash id="8jcxq5"
 python -m venv .venv
 ```
 
 Activate on Windows:
 
-```powershell
+```powershell id="5v6m9x"
 .venv\Scripts\activate
 ```
 
 ### Step 3: Install dependencies
 
-```bash
+```bash id="k3q7vz"
 pip install -r requirements.txt
 ```
 
@@ -203,7 +209,7 @@ Download the [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/
 
 Extract all original CSV files into:
 
-```text
+```text id="f8n3yw"
 data/raw/
 ```
 
@@ -211,7 +217,7 @@ The original datasets are not included in this repository.
 
 ### Step 5: Run the data quality audit
 
-```bash
+```bash id="7b2x9m"
 python python/data_quality.py
 ```
 
@@ -219,25 +225,25 @@ This examines dataset dimensions, missing values, exact duplicate rows and repea
 
 ### Step 6: Run data cleaning
 
-```bash
+```bash id="c4p8zn"
 python python/data_cleaning.py
 ```
 
 This standardises column names, removes exact duplicate rows, converts invalid zero product weights into missing values and saves cleaned datasets in:
 
-```text
+```text id="w6j2va"
 data/processed/cleaned/
 ```
 
 A cleaning summary is generated at:
 
-```text
+```text id="t5k9rb"
 reports/data_cleaning_summary.csv
 ```
 
 ### Step 7: Perform exploratory data analysis
 
-```bash
+```bash id="m2v7xc"
 python python/exploratory_analysis.py
 ```
 
@@ -245,19 +251,19 @@ This examines the cleaned orders dataset, including its structure, order statuse
 
 ### Step 8: Build the SQLite database
 
-```bash
+```bash id="n8z4qk"
 python main.py
 ```
 
 This loads five cleaned datasets (orders, customers, order items, products and category translations) into the SQLite analytical database:
 
-```text
+```text id="r3y6pw"
 data/processed/business_intelligence.db
 ```
 
 ### Step 9: Run business KPI analysis
 
-```bash
+```bash id="u7c4lm"
 python python/kpi_analysis.py
 ```
 
@@ -265,7 +271,7 @@ This calculates revenue, payment, delivery, customer behaviour and customer sati
 
 ### Step 10: Run review validation
 
-```bash
+```bash id="v9x2ka"
 python python/review_validation.py
 ```
 
@@ -273,7 +279,7 @@ This examines repeated review identifiers, exact duplicate records and orders as
 
 ### Step 11: Generate visualisations
 
-```bash
+```bash id="h5q8ne"
 python python/visualization.py
 ```
 
@@ -283,7 +289,7 @@ Generated visualisations are saved in the `reports/` directory.
 
 Open the Power BI project file:
 
-```text
+```text id="z6m3wd"
 powerbi/Business_Performance_Dashboard.pbix
 ```
 
