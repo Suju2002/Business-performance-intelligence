@@ -2,7 +2,7 @@
 
 An end-to-end business analytics project analysing e-commerce revenue, product category performance, delivery efficiency, and customer behaviour using the **Olist Brazilian E-Commerce Public Dataset (2016–2018)**.
 
-The project combines Python, SQL, SQLite, and Power BI to transform raw transaction data into business insights and actionable recommendations.
+The project uses Python, SQL, SQLite, and data visualisations to transform raw transaction data into business insights and actionable recommendations. Power BI dashboard development is planned.
 
 ## 1. Project Overview
 
@@ -36,7 +36,7 @@ This project analyses approximately 100,000 historical orders to:
 | Matplotlib & Seaborn | Exploratory visualisation |
 | SQL | Business queries and KPI calculations |
 | SQLite | Analytical database |
-| Power BI | Interactive business dashboard |
+| Power BI | Dashboard development planned; preview image included |
 | Git & GitHub | Version control and project management |
 
 ## 4. Dataset
@@ -89,7 +89,7 @@ The analysis uses multiple related datasets to evaluate business performance acr
 | Customer retention | Develop customer engagement and repeat-purchase strategies. |
 | Category management | Monitor high-revenue categories and evaluate their performance over time. |
 | Customer experience | Investigate low review scores and recurring service issues. |
-| Performance monitoring | Track revenue, delivery, and customer KPIs through Power BI. |
+| Performance monitoring | Track revenue, delivery, and customer KPIs through future dashboard development. |
 
 These recommendations are analytical opportunities, not proven causal outcomes.
 
@@ -142,9 +142,6 @@ business-performance-intelligence/
 ├── sql/
 │   ├── schema.sql
 │   └── analysis.sql
-│
-├── powerbi/
-│   └── Business_Performance_Dashboard.pbix
 │
 ├── reports/
 │   ├── dashboard_screenshot.png
@@ -203,7 +200,7 @@ python python/kpi_analysis.py
 python python/visualization.py
 ```
 
-The Power BI dashboard is available in the `powerbi/` directory.
+A dashboard preview image is included in `reports/dashboard_screenshot.png`. The Power BI `.pbix` project file is not currently included in this repository.
 
 *Note: The original dataset is not included in this repository. Some scripts may require the dataset and processed files to be generated first.*
 

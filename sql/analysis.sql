@@ -15,7 +15,7 @@ SELECT
     ROUND(SUM(price), 2) AS total_revenue
 FROM order_items;
 
--- Average order value
+-- Average merchandise revenue per order across all order statuses
 SELECT
     ROUND(SUM(price) / COUNT(DISTINCT order_id), 2)
     AS average_order_value
@@ -73,7 +73,7 @@ ORDER BY revenue DESC
 
 LIMIT 10;
 
--- Average order value by product category
+-- Category-level average merchandise revenue per delivered order
 
 SELECT
     COALESCE(c.product_category_name_english,
