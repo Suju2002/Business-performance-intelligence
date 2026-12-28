@@ -1,4 +1,4 @@
-# Business Performance & Revenue Intelligence
+﻿# Business Performance & Revenue Intelligence
 
 An end-to-end business analytics project analysing e-commerce revenue, product category performance, delivery efficiency, and customer behaviour using the **Olist Brazilian E-Commerce Public Dataset (2016–2018)**.
 
@@ -67,16 +67,19 @@ The analysis uses multiple related datasets to evaluate business performance acr
 ## 6. Key Business Findings
 
 ### Revenue and product categories
+
 - Health & Beauty was the highest-revenue product category.
 - Watches & Gifts and Bed, Bath & Table were other major revenue contributors.
 - Revenue trends show substantial monthly variation across the analysis period.
 
 ### Delivery performance
+
 - The on-time delivery rate was 91.89%.
 - An average delivery time of 12.56 days provides a baseline for evaluating operational efficiency.
 - Late deliveries represent an opportunity for further investigation.
 
 ### Customer behaviour
+
 - The repeat customer rate was 3.00%.
 - This indicates that repeat purchasing is an important area for further investigation.
 - The average review score was 4.09 out of 5.
@@ -101,6 +104,9 @@ The project follows a data processing and analysis workflow:
 Raw Olist Dataset
        |
        v
+Data Quality Audit
+       |
+       v
 Data Cleaning & Validation
        |
        v
@@ -116,7 +122,7 @@ SQL Queries & KPI Analysis
 Processed Analytical Data
        |
        v
-Power BI Dashboard & Reports
+Visualisations & Dashboard Development
        |
        v
 Business Insights & Recommendations
@@ -129,7 +135,7 @@ business-performance-intelligence/
 │
 ├── data/
 │   ├── raw/                     # Original datasets (not committed)
-│   └── processed/               # Processed CSVs and database
+│   └── processed/               # Cleaned datasets and database (not committed)
 │
 ├── python/
 │   ├── data_cleaning.py
@@ -145,6 +151,7 @@ business-performance-intelligence/
 │
 ├── reports/
 │   ├── dashboard_screenshot.png
+│   ├── data_cleaning_summary.csv
 │   ├── monthly_revenue.png
 │   └── top_categories.png
 │
@@ -186,49 +193,66 @@ pip install -r requirements.txt
 
 ### Step 4: Download the dataset
 
-Download the Olist dataset from Kaggle and extract the CSV files into:
+Download the [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) from Kaggle.
+
+Extract all original CSV files into:
 
 ```text
 data/raw/
 ```
 
-### Step 5: Run the analysis
+The original datasets are not included in this repository.
+
+### Step 5: Run the data quality audit
+
+```bash
+python python/data_quality.py
+```
+
+This examines dataset dimensions, missing values, exact duplicate rows and repeated identifier values.
+
+### Step 6: Run data cleaning
+
+```bash
+python python/data_cleaning.py
+```
+
+This standardises column names, removes exact duplicate rows, converts invalid zero product weights into missing values and saves cleaned datasets in:
+
+```text
+data/processed/cleaned/
+```
+
+A cleaning summary is generated at:
+
+```text
+reports/data_cleaning_summary.csv
+```
+
+### Step 7: Perform exploratory data analysis
+
+```bash
+python python/exploratory_analysis.py
+```
+
+This examines the cleaned orders dataset, including its structure, order statuses and missing values.
+
+### Step 8: Build the SQLite database
 
 ```bash
 python main.py
-python python/kpi_analysis.py
-python python/visualization.py
 ```
 
-A dashboard preview image is included in `reports/dashboard_screenshot.png`. The Power BI `.pbix` project file is not currently included in this repository.
+This loads five cleaned datasets (orders, customers, order items, products and category translations) into the SQLite analytical database:
 
-*Note: The original dataset is not included in this repository. Some scripts may require the dataset and processed files to be generated first.*
+```text
+data/processed/business_intelligence.db
+```
 
-## 11. Project Limitations
+### Step 9: Run business KPI analysis
 
-- Product cost information is unavailable; therefore, net profit and gross margin cannot be calculated.
-- Marketing expenditure is unavailable, so marketing ROI cannot be measured.
-- The dataset represents historical activity from 2016–2018.
-- Some product categories have missing category mappings.
-- The analysis is descriptive and does not establish causation.
-- Customer retention analysis is limited to the purchasing history available in the dataset.
+```bash
+python python/kpi_analysis.py
+```
 
-## 12. Future Improvements
-
-- Develop predictive delivery-delay indicators.
-- Introduce customer segmentation and retention analysis.
-- Expand regional and seller performance analysis.
-- Automate recurring KPI reporting.
-- Explore forecasting models for revenue trends.
-
-## 13. Dataset Attribution
-
-This project uses the [Olist Brazilian E-Commerce Public Dataset](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), made available through Kaggle.
-
-Dataset licence: **CC BY-NC-SA 4.0**. Review the licence before redistributing or commercially using the dataset or derivative materials.
-
----
-
-**Author:** Sujan P  
-**GitHub:** [@Suju2002](https://github.com/Suju2002)  
-**Repository:** [Business Performance & Revenue Intelligence](https://github.com/Suju2002/Business-performance-intelligence)
+This calculates revenue, payment, delivery, customer behaviour and customer

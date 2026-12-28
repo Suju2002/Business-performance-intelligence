@@ -6,7 +6,7 @@ from pathlib import Path
 # 1. LOAD DATA
 # --------------------------------------------------
 
-DATA_DIR = Path("data/raw")
+DATA_DIR = Path("data/processed/cleaned")
 OUTPUT_DIR = Path("data/processed")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
